@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://ckxwfwvqkrefq"]
+
+[ext_resource type="Texture2D" uid="uid://b73ypivs8waxd" path="res://Assets/Sprites/Heart_Spin (16 x 16).png" id="1_7k7g6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cjcqu"]
+radius = 4.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7k7g6"]
+atlas = ExtResource("1_7k7g6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkl5y"]
+atlas = ExtResource("1_7k7g6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfht7"]
+atlas = ExtResource("1_7k7g6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o63nd"]
+atlas = ExtResource("1_7k7g6")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eknwg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7k7g6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkl5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfht7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o63nd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="Vida" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 4)
+shape = SubResource("CircleShape2D_cjcqu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_eknwg")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.88297755
